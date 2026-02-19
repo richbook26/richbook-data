@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RichBook Data</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 30px; background: #f4f4f4; }
+    h1 { color: green; }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      background: green;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input {
+      padding: 8px;
+      width: 80%;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📶 RichBook Data 🇬🇭</h1>
+<p>Fast & Affordable Data Bundles</p>
+
+<div class="card">
+  <h3>MTN 1GB</h3>
+  <p>₵6.00</p>
+  <input type="text" id="phone1" placeholder="Enter phone number">
+  <br><br>
+  <button onclick="payNow('MTN 1GB', 600, 'phone1')">Buy Now</button>
+</div>
+
+<div class="card">
+  <h3>MTN 2GB</h3>
+  <p>₵11.00</p>
+  <input type="text" id="phone2" placeholder="Enter phone number">
+  <br><br>
+  <button onclick="payNow('MTN 2GB', 1100, 'phone2')">Buy Now</button>
+</div>
+
+<script>
+function payNow(bundle, amount, phoneId) {
+
+  var phone = document.getElementById(phoneId).value;
+
+  if(phone === "") {
+    alert("Enter phone number");
+    return;
+  }
+
+  var handler = PaystackPop.setup({
+    key: 'pk_live_0952ab422d7965046192492a99643318c167b96a',
+    email: phone + "@richbookdata.com",
+    amount: amount * 100,
+    currency: "GHS",
+    callback: function(response){
+      alert("Payment successful! Reference: " + response.reference);
+      
+      // Send order to your email or backend later
+      console.log(bundle + " - " + phone);
+    },
+    onClose: function(){
+      alert('Transaction cancelled');
+    }
+  });
+
+  handler.openIframe();
+}
+</script>
+
+</body>
+</html>
